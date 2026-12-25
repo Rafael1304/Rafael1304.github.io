@@ -53,10 +53,16 @@ a:focus-visible,button:focus-visible{outline:3px solid #E0A040;outline-offset:3p
 .top{position:relative;z-index:10;display:flex;justify-content:center}
 .lang{position:absolute;right:clamp(20px,4vw,60px);top:18px;display:flex;padding:6px;border-radius:28px;background:#5F3517;color:#F7EEDD}
 .lang button{min-width:44px;height:44px;border:0;border-radius:22px;background:none;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .25s,color .25s}.lang button:hover{background:#7A4522}.lang button[aria-pressed=true]{background:#F7EEDD;color:#3B2213}
+.sg{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(196px,1fr);gap:14px}.cg{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3.4vw,52px);align-content:center}
+.cw{display:flex;flex-direction:column}.hang{flex:1;display:flex;flex-direction:column;transform-origin:50% 7px;animation:sway 4.6s ease-in-out infinite alternate}.fr{flex:1;box-sizing:border-box;padding:20px 22px 22px;text-align:center;background:#F7EEDD;color:#3B2213;border:12px solid #A66738;outline:3px solid #E0A040;outline-offset:-15px;border-radius:6px}
+@keyframes sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.k-blink{animation:kbl 1.1s steps(2,jump-none) infinite}.k-p{transform-box:fill-box;transform-origin:center;animation:kp 1.8s ease-in-out infinite alternate}.k-drop{animation:kd 2.6s ease-in-out infinite alternate}.k-float{animation:kd 3.2s ease-in-out infinite alternate}.k-bar{transform-box:fill-box;transform-origin:50% 100%;animation:kb 2.4s ease-in-out infinite alternate}.k-wave{transform-origin:130px 62px;animation:kw 1.3s ease-in-out infinite alternate}
+@keyframes kbl{from{opacity:1}to{opacity:.25}}@keyframes kp{from{transform:scale(1)}to{transform:scale(.82)}}@keyframes kd{from{transform:translateY(0)}to{transform:translateY(-6px)}}@keyframes kb{from{transform:scaleY(1)}to{transform:scaleY(.68)}}@keyframes kw{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@media (max-width:1000px){.sg,.cg{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.sg{grid-auto-rows:auto}}
 html:lang(ko) body{word-break:keep-all}html:lang(ko) h1,html:lang(ko) h2{letter-spacing:-.02em !important;line-height:1.15 !important}
-@media (max-width:940px){.top{flex-direction:column;align-items:center}.lang{position:static;margin:0 0 12px}.top nav{margin-bottom:8px !important}}
-.short{display:none}[data-page="4"]>div>div{justify-content:center}
-@media (max-width:560px){.long{display:none}.short{display:inline}.say{left:28px !important;bottom:78px !important;translate:-50% 0;max-width:80vw !important;border-radius:14px !important;transform-origin:50% 100% !important}.nav{padding:0 6px !important;font-size:14.5px}.lang button{height:44px}}
+@media (max-width:1180px){.top nav{flex-wrap:wrap;justify-content:center}.top{flex-direction:column;align-items:center}.lang{position:static;margin:0 0 12px}.top nav{margin-bottom:8px !important}}
+.short{display:none}[data-page="6"]>div>div{justify-content:center}
+@media (max-width:560px){.long{display:none}.short{display:inline}.say{left:28px !important;bottom:78px !important;translate:-50% 0;max-width:80vw !important;border-radius:14px !important;transform-origin:50% 100% !important}.nav{padding:0 9px !important;font-size:15px}.lang button{height:44px}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 <noscript><style>main[hidden],[data-panel][hidden]{display:flex !important;flex-direction:column}#root{color:#3B2213 !important;background:#F7EEDD !important}</style></noscript>
@@ -74,7 +80,7 @@ html:lang(ko) body{word-break:keep-all}html:lang(ko) h1,html:lang(ko) h2{letter-
 </svg>
 <div class="root" id="root" tabindex="-1" style="position: relative; box-sizing: border-box; display: flex; flex-direction: column; min-height: calc(100vh - 32px); border-radius: 30px; overflow: clip; color: #F7EEDD; background-color: #3B2213">
 <header class="top">
-<nav aria-label="Main" style="position: relative; z-index: 10; align-self: center; display: flex; gap: 2px; margin: 18px 12px 14px; padding: 6px; border-radius: 28px; background: #5F3517; color: #F7EEDD; font-size: 16px; font-weight: 500"><a class="bt nav on" href="#home" aria-current="page" style="min-height: 44px; padding: 0 clamp(9px, 1.4vw, 20px); border-radius: 22px">Home</a><a class="bt nav" href="#projects" style="min-height: 44px; padding: 0 clamp(9px, 1.4vw, 20px); border-radius: 22px">Projects</a><a class="bt nav" href="#experience" style="min-height: 44px; padding: 0 clamp(9px, 1.4vw, 20px); border-radius: 22px">Experience</a><a class="bt nav" href="#about" style="min-height: 44px; padding: 0 clamp(9px, 1.4vw, 20px); border-radius: 22px">About</a><a class="bt nav" href="#contact" style="min-height: 44px; padding: 0 clamp(9px, 1.4vw, 20px); border-radius: 22px">Contact</a></nav>
+<nav aria-label="Main" style="position: relative; z-index: 10; align-self: center; display: flex; gap: 2px; margin: 18px 12px 14px; padding: 6px; border-radius: 28px; background: #5F3517; color: #F7EEDD; font-size: 16px; font-weight: 500"><a class="bt nav on" href="#home" aria-current="page" style="min-height: 44px; padding: 0 clamp(9px, 1.4vw, 20px); border-radius: 22px">Home</a><a class="bt nav" href="#projects" style="min-height: 44px; padding: 0 clamp(9px, 1.4vw, 20px); border-radius: 22px">Projects</a><a class="bt nav" href="#experience" style="min-height: 44px; padding: 0 clamp(9px, 1.4vw, 20px); border-radius: 22px">Experience</a><a class="bt nav" href="#skills" style="min-height: 44px; padding: 0 clamp(9px, 1.4vw, 20px); border-radius: 22px">Skills</a><a class="bt nav" href="#certificates" style="min-height: 44px; padding: 0 clamp(9px, 1.4vw, 20px); border-radius: 22px">Certificates</a><a class="bt nav" href="#about" style="min-height: 44px; padding: 0 clamp(9px, 1.4vw, 20px); border-radius: 22px">About</a><a class="bt nav" href="#contact" style="min-height: 44px; padding: 0 clamp(9px, 1.4vw, 20px); border-radius: 22px">Contact</a></nav>
 <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="id" lang="id" aria-label="Bahasa Indonesia" aria-pressed="false">ID</button><button type="button" data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="false">KO</button></div>
 </header>
 <main class="pg in" data-page="0">
@@ -118,7 +124,9 @@ html:lang(ko) body{word-break:keep-all}html:lang(ko) h1,html:lang(ko) h2{letter-
 <div style="flex: 1; display: flex; flex-direction: column; padding: 8px clamp(20px, 4vw, 60px) 92px"><h1 style="margin: 0; font-weight: 500; font-size: clamp(46px, 5.4vw, 78px); line-height: 0.98; letter-spacing: -0.045em; margin-bottom: 28px">Experience</h1><div class="xg" style="flex: 1; display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: repeat(2, minmax(178px, 1fr)); gap: 18px"><article style="box-sizing: border-box; border-radius: 24px; padding: 26px 28px; display: flex; flex-direction: column; grid-row: 1 / 3; background: #3B2213; color: #F7EEDD"><p style="margin: 0 0 auto; font-weight: 600">3 Aug 2026 to now</p><h2 style="margin: 0; font-weight: 500; font-size: clamp(44px, 5vw, 72px); line-height: 1.05; letter-spacing: -0.04em">OrderPlus</h2><p style="margin: 6px 0 0; font-weight: 600">Software Engineer Intern</p><p style="margin: 10px 0 0; max-width: 460px; font-size: 19px">Building internal admin and quality-control tools for a B2B food-service platform, remote from Jakarta.</p></article><article style="box-sizing: border-box; border-radius: 24px; padding: 26px 28px; display: flex; flex-direction: column; background: #E0A040"><p style="margin: 0 0 26px; font-weight: 600">Mar to Jun 2026</p><h2 style="margin: 0; font-weight: 500; font-size: 30px; line-height: 1.05; letter-spacing: -0.04em">Hanyang University</h2><p style="margin: 6px 0 0; font-weight: 600">Exchange student</p><p style="margin: 10px 0 0; max-width: 460px; font-size: 17px">A semester of courses and projects taught in English.</p></article><article style="box-sizing: border-box; border-radius: 24px; padding: 26px 28px; display: flex; flex-direction: column; background: #F7EEDD"><p style="margin: 0 0 26px; font-weight: 600">2024 to 2025</p><h2 style="margin: 0; font-weight: 500; font-size: 30px; line-height: 1.05; letter-spacing: -0.04em">Olla Café</h2><p style="margin: 6px 0 0; font-weight: 600">Bartender and Waiter</p><p style="margin: 10px 0 0; max-width: 460px; font-size: 17px">Real-time service in a busy Jakarta café.</p></article><article style="box-sizing: border-box; border-radius: 24px; padding: 26px 28px; display: flex; flex-direction: column; background: #F7EEDD"><p style="margin: 0 0 26px; font-weight: 600">2023 to 2024</p><h2 style="margin: 0; font-weight: 500; font-size: 30px; line-height: 1.05; letter-spacing: -0.04em">InVue</h2><p style="margin: 6px 0 0; font-weight: 600">Technical Intern</p><p style="margin: 10px 0 0; max-width: 460px; font-size: 17px">Serviced phone alarm systems across retail stores and wrote up the reports.</p></article><article style="box-sizing: border-box; border-radius: 24px; padding: 26px 28px; display: flex; flex-direction: column; background: #E0D0AE"><p style="margin: 0 0 26px; font-weight: 600">2023 to now</p><h2 style="margin: 0; font-weight: 500; font-size: 30px; line-height: 1.05; letter-spacing: -0.04em">Bina Nusantara University</h2><p style="margin: 6px 0 0; font-weight: 600">Computer Science</p><p style="margin: 10px 0 0; max-width: 460px; font-size: 17px">Global Class program, 3.61 GPA. Focused on AI, data and full-stack.</p></article></div></div>
 </main>
 
-<main class="pg in" data-page="3" hidden>
+<main class="pg in" data-page="3" hidden><div style="flex: 1; display: flex; flex-direction: column; padding: 8px clamp(20px, 4vw, 60px) 92px"><h1 style="margin: 0; font-weight: 500; font-size: clamp(46px, 5.4vw, 78px); line-height: 0.98; letter-spacing: -0.045em; margin-bottom: 14px; font-size: clamp(46px, 4.6vw, 66px)">Skills</h1><div class="sg"><article style="box-sizing: border-box; border-radius: 24px; padding: 16px 24px 17px; display: flex; flex-direction: column; background: #3B2213; color: #F7EEDD"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px"><h2 style="margin: 4px 0 0; font-weight: 500; font-size: 28px; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance">Programming</h2><svg aria-hidden="true" viewBox="0 0 72 72" width="54" height="54" style="flex: none; display: block"><rect x="4" y="10" width="64" height="52" rx="9" fill="#F7EEDD"></rect><path d="M22 28l-9 9 9 9M50 28l9 9-9 9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#3B2213" stroke-width="5"></path><path class="k-blink" d="M41 25 31 49" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#E0A040" stroke-width="5"></path></svg></div><p style="margin: 4px 0 10px; line-height: 1.38">The languages I build with, from data scripts to web apps.</p><p style="margin: auto 0 0; font-weight: 600; font-size: 16px; line-height: 1.4; color: #E0D0AE">Python, JavaScript, SQL, PHP, C / C++, HTML / CSS</p></article><article style="box-sizing: border-box; border-radius: 24px; padding: 16px 24px 17px; display: flex; flex-direction: column; background: #E0A040; color: #3B2213"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px"><h2 style="margin: 4px 0 0; font-weight: 500; font-size: 28px; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance">Machine learning and AI</h2><svg aria-hidden="true" viewBox="0 0 72 72" width="54" height="54" style="flex: none; display: block"><g stroke="#885028" stroke-width="3"><path d="M14 18 36 14M14 18 36 36M14 36 36 14M14 36 36 58M14 54 36 36M14 54 36 58M36 14 58 26M36 36 58 26M36 36 58 48M36 58 58 48"></path></g><g fill="#3B2213"><circle cx="14" cy="18" r="6"></circle><circle cx="14" cy="36" r="6"></circle><circle cx="14" cy="54" r="6"></circle></g><g fill="#F7EEDD"><circle class="k-p" cx="36" cy="14" r="7"></circle><circle class="k-p" style="animation-delay: -.6s" cx="36" cy="36" r="7"></circle><circle class="k-p" style="animation-delay: -1.2s" cx="36" cy="58" r="7"></circle></g><g fill="#3B2213"><circle cx="58" cy="26" r="7"></circle><circle cx="58" cy="48" r="7"></circle></g></svg></div><p style="margin: 4px 0 10px; line-height: 1.38">Training and comparing models for text, images and forecasts, like my art detector and sentiment classifier.</p><p style="margin: auto 0 0; font-weight: 600; font-size: 16px; line-height: 1.4; color: #3B2213">TensorFlow / Keras, scikit-learn, SBERT, spaCy, XGBoost, LSTM, NLP, computer vision</p></article><article style="box-sizing: border-box; border-radius: 24px; padding: 16px 24px 17px; display: flex; flex-direction: column; background: #F7EEDD; color: #3B2213"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px"><h2 style="margin: 4px 0 0; font-weight: 500; font-size: 28px; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance">Frameworks and tools</h2><svg aria-hidden="true" viewBox="0 0 72 72" width="54" height="54" style="flex: none; display: block"><path d="M8 40h26v24H8z" fill="#885028"></path><path d="M38 40h26v24H38z" fill="#3B2213"></path><path class="k-drop" d="M23 10h26v24H23z" fill="#E0A040"></path></svg></div><p style="margin: 4px 0 10px; line-height: 1.38">For turning ideas into things people can use: web apps, quick model demos and a Godot game.</p><p style="margin: auto 0 0; font-weight: 600; font-size: 16px; line-height: 1.4; color: #6B4526">React, Laravel, Vite, Bootstrap, Gradio, Godot, Git&nbsp;/&nbsp;GitHub, Linux</p></article><article style="box-sizing: border-box; border-radius: 24px; padding: 16px 24px 17px; display: flex; flex-direction: column; background: #B7C0BA; color: #3B2213"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px"><h2 style="margin: 4px 0 0; font-weight: 500; font-size: 28px; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance">Cloud and infrastructure</h2><svg aria-hidden="true" viewBox="0 0 72 72" width="54" height="54" style="flex: none; display: block"><path class="k-float" d="M20 42a13 13 0 0 1 1-26 18 18 0 0 1 33 5 11 11 0 0 1-1 21z" fill="#F7EEDD"></path><path d="M12 48h48v16H12z" fill="#885028"></path><path class="k-blink" d="M20 56h2M28 56h2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#F7EEDD" stroke-width="5"></path><path d="M42 56h11" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#F7EEDD" stroke-width="4"></path></svg></div><p style="margin: 4px 0 10px; line-height: 1.38">Cloud basics backed by two certificates, plus the networking and security underneath.</p><p style="margin: auto 0 0; font-weight: 600; font-size: 16px; line-height: 1.4; color: #3B2213">Alibaba Cloud, AWS, REST APIs, networking, encryption, VirtualBox</p></article><article style="box-sizing: border-box; border-radius: 24px; padding: 16px 24px 17px; display: flex; flex-direction: column; background: #F7EEDD; color: #3B2213"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px"><h2 style="margin: 4px 0 0; font-weight: 500; font-size: 28px; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance">Data analysis</h2><svg aria-hidden="true" viewBox="0 0 72 72" width="54" height="54" style="flex: none; display: block"><path class="k-bar" d="M8 62V40h12v22z" fill="#E0A040"></path><path class="k-bar" style="animation-delay: -.8s" d="M25 62V28h12v34z" fill="#885028"></path><path class="k-bar" style="animation-delay: -1.6s" d="M42 62V34h12v28z" fill="#E0A040"></path><path d="M8 26 28 14 46 20 64 7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#3B2213" stroke-width="4"></path></svg></div><p style="margin: 4px 0 10px; line-height: 1.38">Finding patterns in messy data and forecasting what comes next, like IDX30 stock prices.</p><p style="margin: auto 0 0; font-weight: 600; font-size: 16px; line-height: 1.4; color: #6B4526">Time series, feature engineering, statistical modeling, data mining, SARIMAX, LightGBM, NeuralProphet</p></article><article style="box-sizing: border-box; border-radius: 24px; padding: 16px 24px 17px; display: flex; flex-direction: column; background: #885028; color: #F7EEDD"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px"><h2 style="margin: 4px 0 0; font-weight: 500; font-size: 28px; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance">Spoken languages</h2><svg aria-hidden="true" viewBox="0 0 72 72" width="54" height="54" style="flex: none; display: block"><path class="k-p" d="M8 8h36a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H22L10 48V38H8a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#F7EEDD"></path><path class="k-p" style="animation-delay: -1.2s" d="M34 28h30a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6h-1v9l-11-9H34a6 6 0 0 1-6-6V34a6 6 0 0 1 6-6z" fill="#E0A040"></path><path d="M38 42h22" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#3B2213" stroke-width="4"></path></svg></div><p style="margin: 4px 0 10px; line-height: 1.38">Handy for working with teams in Jakarta and Korea.</p><p style="margin: auto 0 0; font-weight: 600; font-size: 16px; line-height: 1.4; color: #F7EEDD">Indonesian (native), English, Korean (learning)</p></article></div></div></main>
+<main class="pg in" data-page="4" hidden><div style="flex: 1; display: flex; flex-direction: column; padding: 8px clamp(20px, 4vw, 60px) 92px"><h1 style="margin: 0; font-weight: 500; font-size: clamp(46px, 5.4vw, 78px); line-height: 0.98; letter-spacing: -0.045em; margin-bottom: 22px">Certificates</h1><div class="cg"><article class="cw"><div class="hang" style="animation-delay: -0.0s"><svg aria-hidden="true" viewBox="0 0 200 44" preserveAspectRatio="none" style="display: block; width: 46%; height: 40px; margin: 0 auto -2px"><path d="M4 44 100 7 196 44" fill="none" stroke="#C87F2F" stroke-width="3"></path><circle cx="100" cy="7" r="6" fill="#E0A040"></circle></svg><div class="fr"><svg aria-hidden="true" viewBox="0 0 200 110" style="display: block; width: 100%; height: 110px"><circle cx="100" cy="56" r="50" fill="#E0A040"></circle><path class="k-float" d="M66 78a21 21 0 0 1 2-42 30 30 0 0 1 56 7 18 18 0 0 1-1 35z" fill="#F7EEDD" stroke="#3B2213" stroke-width="4"></path><path class="k-float" d="M82 57l11 11 20-22" fill="none" stroke="#885028" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path></svg><h2 style="margin: 12px 0 4px; font-weight: 500; font-size: 26px; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance">Alibaba Cloud Certified Associate</h2><p style="margin: 0; font-weight: 600">Cloud Engineer (ACA)</p><p style="margin: 2px 0 0; color: #6B4526">June 2025</p></div></div><p style="margin: 20px auto 0; max-width: 360px; min-height: 104px; font-size: 18px; text-align: center; color: #E3D2B5">Associate-level proof that I can work with Alibaba Cloud's core computing, storage, networking and security.</p></article><article class="cw"><div class="hang" style="animation-delay: -1.7s"><svg aria-hidden="true" viewBox="0 0 200 44" preserveAspectRatio="none" style="display: block; width: 46%; height: 40px; margin: 0 auto -2px"><path d="M4 44 100 7 196 44" fill="none" stroke="#C87F2F" stroke-width="3"></path><circle cx="100" cy="7" r="6" fill="#E0A040"></circle></svg><div class="fr"><svg aria-hidden="true" viewBox="0 0 200 110" style="display: block; width: 100%; height: 110px"><circle cx="100" cy="56" r="50" fill="#B7C0BA"></circle><path class="k-float" d="M70 62a18 18 0 0 1 2-36 26 26 0 0 1 48 6 15 15 0 0 1-1 30z" fill="#F7EEDD" stroke="#3B2213" stroke-width="4"></path><path class="k-bar" d="M70 100V84h16v16z" fill="#885028"></path><path class="k-bar" style="animation-delay: -.8s" d="M92 100V76h16v24z" fill="#A66738"></path><path class="k-bar" style="animation-delay: -1.6s" d="M114 100V70h16v30z" fill="#3B2213"></path></svg><h2 style="margin: 12px 0 4px; font-weight: 500; font-size: 26px; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance">Introduction to Cloud 101</h2><p style="margin: 0; font-weight: 600">AWS Educate</p><p style="margin: 2px 0 0; color: #6B4526">October 2024</p></div></div><p style="margin: 20px auto 0; max-width: 360px; min-height: 104px; font-size: 18px; text-align: center; color: #E3D2B5">Training in cloud basics and the core AWS services, with hands-on practice in a virtual lab and a final assessment.</p></article><article class="cw"><div class="hang" style="animation-delay: -3.4s"><svg aria-hidden="true" viewBox="0 0 200 44" preserveAspectRatio="none" style="display: block; width: 46%; height: 40px; margin: 0 auto -2px"><path d="M4 44 100 7 196 44" fill="none" stroke="#C87F2F" stroke-width="3"></path><circle cx="100" cy="7" r="6" fill="#E0A040"></circle></svg><div class="fr"><svg aria-hidden="true" viewBox="0 0 200 110" style="display: block; width: 100%; height: 110px"><circle cx="100" cy="56" r="50" fill="#C87F2F"></circle><g stroke="#3B2213" stroke-width="4"><path d="M52 100c0-20 9-28 20-28s20 8 20 28zM108 100c0-20 9-28 20-28s20 8 20 28z" fill="#E0D0AE"></path><circle cx="72" cy="60" r="11" fill="#F7EEDD"></circle><circle cx="128" cy="60" r="11" fill="#F7EEDD"></circle><path d="M74 102c0-26 11-37 26-37s26 11 26 37z" fill="#885028"></path><circle cx="100" cy="48" r="15" fill="#F7EEDD"></circle></g><g class="k-wave"><path d="M130 62V14" stroke="#3B2213" stroke-width="4" stroke-linecap="round"></path><path d="M130 14h32l-8 10 8 10h-32z" fill="#F7EEDD" stroke="#3B2213" stroke-width="4" stroke-linejoin="round"></path></g></svg><h2 style="margin: 12px 0 4px; font-weight: 500; font-size: 26px; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance">Freshman Leader and Freshman Partner</h2><p style="margin: 0; font-weight: 600">BINUS, Binusian B29</p><p style="margin: 2px 0 0; color: #6B4526">April 2025</p></div></div><p style="margin: 20px auto 0; max-width: 360px; min-height: 104px; font-size: 18px; text-align: center; color: #E3D2B5">Student mentor roles: guiding new students through orientation, then supporting them as they settle into their first year.</p></article></div></div></main>
+<main class="pg in" data-page="5" hidden>
 <div class="abt" style="flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 28px clamp(32px, 5vw, 80px); padding: 8px clamp(20px, 4vw, 60px) 88px">
 <div style="display: flex; flex-direction: column; gap: 16px"><h1 style="margin: 0; font-weight: 500; font-size: clamp(46px, 5.4vw, 78px); line-height: 0.98; letter-spacing: -0.045em; font-size: clamp(38px, 3.6vw, 56px); line-height: 1">About me</h1><div style="position: relative; flex: 1; display: flex; flex-direction: column"><div style="position: relative; flex: 1; min-height: 320px; overflow: hidden; border-radius: 24px"><svg role="img" aria-label="Illustration of Rafael in a hoodie, sipping coffee over his laptop" viewBox="0 0 680 440" preserveAspectRatio="xMidYMid slice" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%"><path d="M-200 0h1080v440H-200z" fill="#3B2213"></path>
 <g stroke="#C87F2F" stroke-width="1.5" opacity=".45"><path d="M430 165L790 165"></path><path d="M425 206L589 250"></path><path d="M409 245L556 330"></path><path d="M383 278L638 533"></path><path d="M350 304L435 451"></path><path d="M311 320L355 484"></path><path d="M270 325L270 685"></path><path d="M229 320L185 484"></path><path d="M190 304L105 451"></path><path d="M157 278L-98 533"></path><path d="M131 245L-16 330"></path><path d="M115 206L-49 250"></path><path d="M110 165L-250 165"></path><path d="M115 124L-49 80"></path><path d="M131 85L-16 0"></path><path d="M157 52L-98 -203"></path><path d="M190 26L105 -121"></path><path d="M229 10L185 -154"></path><path d="M270 5L270 -355"></path><path d="M311 10L355 -154"></path><path d="M350 26L435 -121"></path><path d="M383 52L638 -203"></path><path d="M409 85L556 -0"></path><path d="M425 124L589 80"></path></g>
@@ -157,7 +165,7 @@ html:lang(ko) body{word-break:keep-all}html:lang(ko) h1,html:lang(ko) h2{letter-
 <div style="font-size: 18px; line-height: 1.55; max-width: 640px; align-self: center"><p style="margin: 0 0 16px">I'm a Computer Science student at Bina Nusantara University (3.61 GPA) and a Software Engineer Intern at OrderPlus, working remotely from Jakarta. Earlier in 2026 I spent a semester on exchange at Hanyang University in South Korea. My academic and project work spans Natural Language Processing, computer vision, cloud infrastructure, and full-stack development.</p><p style="margin: 0 0 16px">I'm particularly drawn to data analysis, information systems, and AI model training, areas where technical depth meets real-world impact. I've built everything from sentiment analysis pipelines and stock forecasting frameworks to AI art detection systems and 2D platformer games.</p><p style="margin: 0 0 16px">Outside the terminal, I've led university projects as CEO, managed barista shifts in fast-paced café environments, and serviced enterprise alarm systems, all of which sharpened my ability to communicate, collaborate, and deliver under pressure.</p><p style="margin: 0; font-weight: 600">I speak English and Indonesian, and I'm currently learning Korean.</p></div></div>
 </main>
 
-<main class="pg in" data-page="4" hidden>
+<main class="pg in" data-page="6" hidden>
 <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8px clamp(20px, 4vw, 60px) 120px"><h1 style="margin: 0; font-weight: 500; font-size: clamp(46px, 5.4vw, 78px); line-height: 0.98; letter-spacing: -0.045em; font-size: clamp(54px, 9vw, 132px)">Let's work together</h1><p style="margin: 28px 0 32px; max-width: 620px; font-size: 21px">I'm actively looking for internship opportunities in data analysis, information systems, and AI/ML. If you have an opening or just want to connect, feel free to reach out.</p><div style="display: flex; flex-wrap: wrap; gap: 14px"><a href="mailto:rafagendut1304@gmail.com" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 0 24px; border-radius: 14px; font-weight: 600; text-decoration: none; font-size: 18px; background: #E0A040; color: #3B2213">Email me</a><a href="https://www.linkedin.com/in/rafael-jefferson-a42234352/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 0 24px; border-radius: 14px; font-weight: 600; text-decoration: none; font-size: 18px; border: 1.5px solid #B7C0BA; color: #F7EEDD">LinkedIn</a><a href="https://github.com/Rafael1304" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 52px; padding: 0 24px; border-radius: 14px; font-weight: 600; text-decoration: none; font-size: 18px; border: 1.5px solid #B7C0BA; color: #F7EEDD">GitHub</a></div></div>
 </main>
 
@@ -442,14 +450,118 @@ const TEXT = {
  "Back to home": {
   "id": "Kembali ke beranda",
   "ko": "처음으로"
+ },
+ "Skills": {
+  "id": "Keahlian",
+  "ko": "기술"
+ },
+ "Certificates": {
+  "id": "Sertifikat",
+  "ko": "자격증"
+ },
+ "This is my toolbox!": {
+  "id": "Ini perkakas saya!",
+  "ko": "제가 쓰는 도구들이에요!"
+ },
+ "I earned these!": {
+  "id": "Ini hasil belajar saya!",
+  "ko": "노력해서 받은 것들이에요!"
+ },
+ "Programming": {
+  "id": "Pemrograman",
+  "ko": "프로그래밍"
+ },
+ "The languages I build with, from data scripts to web apps.": {
+  "id": "Bahasa yang saya pakai, dari skrip data sampai aplikasi web.",
+  "ko": "데이터 스크립트부터 웹 앱까지, 개발할 때 사용하는 언어입니다."
+ },
+ "Machine learning and AI": {
+  "id": "Machine learning dan AI",
+  "ko": "머신러닝과 AI"
+ },
+ "Training and comparing models for text, images and forecasts, like my art detector and sentiment classifier.": {
+  "id": "Melatih dan membandingkan model untuk teks, gambar, dan prediksi, seperti pendeteksi karya seni dan klasifikasi sentimen saya.",
+  "ko": "AI 그림 판별 모델과 감성 분류기처럼 텍스트, 이미지, 예측 모델을 학습시키고 비교합니다."
+ },
+ "TensorFlow / Keras, scikit-learn, SBERT, spaCy, XGBoost, LSTM, NLP, computer vision": {
+  "id": "TensorFlow / Keras, scikit-learn, SBERT, spaCy, XGBoost, LSTM, NLP, computer vision",
+  "ko": "TensorFlow / Keras, scikit-learn, SBERT, spaCy, XGBoost, LSTM, 자연어 처리, 컴퓨터 비전"
+ },
+ "Frameworks and tools": {
+  "id": "Framework dan alat",
+  "ko": "프레임워크와 도구"
+ },
+ "For turning ideas into things people can use: web apps, quick model demos and a Godot game.": {
+  "id": "Untuk mewujudkan ide jadi sesuatu yang bisa dipakai: aplikasi web, demo model, dan game Godot.",
+  "ko": "아이디어를 직접 쓸 수 있는 결과물로 만듭니다. 웹 앱, 모델 데모, Godot 게임을 만들었습니다."
+ },
+ "Cloud and infrastructure": {
+  "id": "Cloud dan infrastruktur",
+  "ko": "클라우드와 인프라"
+ },
+ "Cloud basics backed by two certificates, plus the networking and security underneath.": {
+  "id": "Dasar cloud yang didukung dua sertifikat, ditambah jaringan dan keamanan di baliknya.",
+  "ko": "자격증 두 개로 다진 클라우드 기초에 네트워크와 보안 지식을 더했습니다."
+ },
+ "Alibaba Cloud, AWS, REST APIs, networking, encryption, VirtualBox": {
+  "id": "Alibaba Cloud, AWS, REST API, jaringan, enkripsi, VirtualBox",
+  "ko": "Alibaba Cloud, AWS, REST API, 네트워크, 암호화, VirtualBox"
+ },
+ "Data analysis": {
+  "id": "Analisis data",
+  "ko": "데이터 분석"
+ },
+ "Finding patterns in messy data and forecasting what comes next, like IDX30 stock prices.": {
+  "id": "Menemukan pola di data yang berantakan dan memprediksi langkah berikutnya, seperti harga saham IDX30.",
+  "ko": "복잡한 데이터에서 패턴을 찾고 IDX30 주가처럼 앞으로의 흐름을 예측합니다."
+ },
+ "Time series, feature engineering, statistical modeling, data mining, SARIMAX, LightGBM, NeuralProphet": {
+  "id": "Time series, feature engineering, pemodelan statistik, data mining, SARIMAX, LightGBM, NeuralProphet",
+  "ko": "시계열, 피처 엔지니어링, 통계 모델링, 데이터 마이닝, SARIMAX, LightGBM, NeuralProphet"
+ },
+ "Spoken languages": {
+  "id": "Bahasa",
+  "ko": "언어"
+ },
+ "Handy for working with teams in Jakarta and Korea.": {
+  "id": "Berguna saat bekerja dengan tim di Jakarta dan Korea.",
+  "ko": "자카르타와 한국 팀과 함께 일할 때 도움이 됩니다."
+ },
+ "Indonesian (native), English, Korean (learning)": {
+  "id": "Indonesia (bahasa ibu), Inggris, Korea (sedang belajar)",
+  "ko": "인도네시아어(모국어), 영어, 한국어(학습 중)"
+ },
+ "June 2025": {
+  "id": "Juni 2025",
+  "ko": "2025년 6월"
+ },
+ "October 2024": {
+  "id": "Oktober 2024",
+  "ko": "2024년 10월"
+ },
+ "April 2025": {
+  "id": "April 2025",
+  "ko": "2025년 4월"
+ },
+ "Associate-level proof that I can work with Alibaba Cloud's core computing, storage, networking and security.": {
+  "id": "Bukti tingkat associate bahwa saya bisa bekerja dengan layanan inti Alibaba Cloud: komputasi, penyimpanan, jaringan, dan keamanan.",
+  "ko": "Alibaba Cloud의 핵심 컴퓨팅, 스토리지, 네트워크, 보안 서비스를 다룰 수 있음을 증명하는 어소시에이트 자격증입니다."
+ },
+ "Training in cloud basics and the core AWS services, with hands-on practice in a virtual lab and a final assessment.": {
+  "id": "Pelatihan dasar cloud dan layanan inti AWS, dengan praktik di lab virtual dan ujian akhir.",
+  "ko": "클라우드 기초와 AWS 핵심 서비스를 배우고, 가상 실습과 최종 평가를 거친 과정입니다."
+ },
+ "Student mentor roles: guiding new students through orientation, then supporting them as they settle into their first year.": {
+  "id": "Peran mentor mahasiswa: mendampingi mahasiswa baru selama orientasi, lalu membantu mereka beradaptasi di tahun pertama.",
+  "ko": "신입생 멘토로서 오리엔테이션을 안내하고, 첫 학년에 잘 적응하도록 돕는 역할입니다."
  }
 };
 
-const PAGES = ['home', 'projects', 'experience', 'about', 'contact'];
-const NAMES = ['Home', 'Projects', 'Experience', 'About', 'Contact'];
-const LINES = ["Hi, I'm Rafael!", "Here's what I've built.", 'My journey so far.', 'More about me!', 'Hope to hear from you!'];
-const BG = ['#3B2213', '#F7EEDD', '#B7C0BA', '#E0A040', '#885028'];
-const INK = ['#F7EEDD', '#3B2213', '#3B2213', '#3B2213', '#F7EEDD'];
+const PAGES = ['home', 'projects', 'experience', 'skills', 'certificates', 'about', 'contact'];
+const NAMES = ['Home', 'Projects', 'Experience', 'Skills', 'Certificates', 'About', 'Contact'];
+const LINES = ["Hi, I'm Rafael!", "Here's what I've built.", 'My journey so far.', 'This is my toolbox!', 'I earned these!', 'More about me!', 'Hope to hear from you!'];
+const BG = ['#3B2213', '#F7EEDD', '#B7C0BA', '#E0D0AE', '#3B2213', '#E0A040', '#885028'];
+const INK = ['#F7EEDD', '#3B2213', '#3B2213', '#3B2213', '#F7EEDD', '#3B2213', '#F7EEDD'];
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const root = $('#root'), walker = $('#walker'), say = $('#say'), next = $('#next');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -461,10 +573,10 @@ const nodes = [];
 const scan = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
 while (scan.nextNode()) { const n = scan.currentNode, en = n.data.trim(); if (TEXT[en] && !n.parentElement.closest('.lang')) nodes.push([n, en]); }
 function labels() {
-  const name = tr(NAMES[(page + 1) % 5]);
-  next.firstElementChild.textContent = page === 4 ? tr('Back to home') : `${tr('Next')}: ${name}`;
+  const name = tr(NAMES[(page + 1) % 7]);
+  next.firstElementChild.textContent = page === 6 ? tr('Back to home') : `${tr('Next')}: ${name}`;
   next.lastElementChild.textContent = name; // short label for phones
-  next.href = '#' + PAGES[(page + 1) % 5];
+  next.href = '#' + PAGES[(page + 1) % 7];
   say.textContent = tr(LINES[page]);
   document.title = (page ? tr(NAMES[page]) + ' | ' : '') + 'Rafael Jefferson Pribadi';
 }
