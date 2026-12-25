@@ -63,6 +63,15 @@ html:lang(ko) body{word-break:keep-all}html:lang(ko) h1,html:lang(ko) h2{letter-
 @media (max-width:1180px){.top nav{flex-wrap:wrap;justify-content:center}.top{flex-direction:column;align-items:center}.lang{position:static;margin:0 0 12px}.top nav{margin-bottom:8px !important}}
 .short{display:none}[data-page="6"]>div>div{justify-content:center}
 @media (max-width:560px){.long{display:none}.short{display:inline}.say{left:28px !important;bottom:78px !important;translate:-50% 0;max-width:80vw !important;border-radius:14px !important;transform-origin:50% 100% !important}.nav{padding:0 9px !important;font-size:15px}.lang button{height:44px}}
+@media (min-width:561px) and (max-aspect-ratio:4/5){
+.film{display:flex !important;flex-wrap:wrap;justify-content:center;gap:18px 14px !important}.film .row{width:calc(25% - 11px)}
+[data-page="1"]>div{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.panel>div{flex-direction:column;flex-wrap:nowrap !important;align-items:stretch !important}.panel>div>div{flex:none !important}
+.xg{display:grid !important;grid-template-columns:1fr 1fr !important;grid-template-rows:none !important;grid-auto-rows:minmax(220px,1fr)}.xg article:first-child{grid-row:auto !important;grid-column:1/-1}
+.sg,.cg{grid-template-columns:1fr 1fr !important}.sg{grid-auto-rows:minmax(196px,1fr)}
+.cw:last-child{grid-column:1/-1;width:min(100%,400px);justify-self:center}.cg{gap:12px 28px !important}.cw>p{margin-top:12px !important;min-height:102px !important;font-size:17px !important}.cw:last-child>p{min-height:0 !important}.fr{padding:12px 14px 16px !important}.fr svg{height:84px !important;width:100% !important}.fr h2{margin-top:8px !important}
+.abt{grid-template-columns:1fr !important;align-content:space-evenly}.abt svg[role=img]{position:static !important;height:auto !important;aspect-ratio:680/440}
+}
+@media (min-width:900px) and (max-aspect-ratio:13/20){.root{zoom:1.4;min-height:calc((100vh - 32px)/1.4) !important}.top nav .nav{padding:0 10px !important}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 <noscript><style>main[hidden],[data-panel][hidden]{display:flex !important;flex-direction:column}#root{color:#3B2213 !important;background:#F7EEDD !important}</style></noscript>
