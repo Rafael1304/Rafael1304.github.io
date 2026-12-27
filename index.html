@@ -698,8 +698,12 @@ function pick(i) {
   $$('.row').forEach((r) => { const on = +r.dataset.pick === i; r.classList.toggle('on', on); r.setAttribute('aria-pressed', on); });
   $$('[data-panel]').forEach((p) => { p.hidden = +p.dataset.panel !== i; });
 }
+// Light up the menu straight away, before the page has finished arriving
+function mark(n) { $$('a.nav').forEach((a, i) => { a.classList.toggle('on', i === n); i === n ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }); }
 function go(n) {
-  if (n === page || busy) return;
+  if (busy) return mark(n);
+  if (n === page) return;
+  mark(n);
   timers.forEach(clearTimeout); act('gone');
   const swap = () => { paint(n); scrollTo(0, 0); root.focus({ preventScroll: true }); };
   if (calm.matches) { swap(); greet(350); return; }
