@@ -100,8 +100,8 @@ html:lang(ko) body{word-break:keep-all}html:lang(ko) h1,html:lang(ko) h2{letter-
 @media (max-width:900px),(max-aspect-ratio:4/5){.opg{display:none}}
 html{scrollbar-width:thin;scrollbar-color:#A66738 #EADCBE}
 @media (min-width:901px) and (min-aspect-ratio:4/5) and (max-height:880px){.top nav{margin:12px 12px 8px !important}.lang{top:12px}.xg{gap:14px !important;grid-template-rows:repeat(2,minmax(150px,1fr)) !important}.xg article{padding:20px 24px !important}.xg article>p:first-child{margin-bottom:14px}.opg{margin:14px 0 16px}[data-page="2"] h1{margin-bottom:18px !important}.sg{grid-auto-rows:minmax(150px,1fr)}.film{margin-top:20px !important}.cw>p{min-height:80px !important;margin-top:14px !important}.fr{padding:14px 18px 16px !important}}
-@media (min-width:901px) and (min-aspect-ratio:4/5){.panel>div>div:first-child{flex:0 1 min(58%,calc((100vh - 425px)*1.6585)) !important}.panel>div>div:last-child{max-width:600px}}
-@media (min-width:901px) and (min-aspect-ratio:4/5) and (max-height:700px){.nav,.lang button{min-height:38px !important;height:38px}.top nav{margin:8px 12px 6px !important}.lang{top:8px}[data-page="2"] h1,[data-page="3"] h1,[data-page="4"] h1{font-size:44px !important;margin-bottom:12px !important}.fr svg{height:76px !important;width:100% !important}.fr h2{margin-top:6px !important}.xg article>p:first-child{margin-bottom:8px}.row svg{height:74px}.panel h2{font-size:38px !important}.panel p{margin-bottom:8px !important}}
+@media (min-width:901px) and (min-aspect-ratio:4/5){[data-page="1"]>div{flex:1;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:82px !important}.panel>div{flex-wrap:nowrap !important}.panel>div>div:first-child{flex:0 0 var(--pw,50%) !important}.panel>div>div:last-child{flex:1 1 0 !important;max-width:720px}.panel h2{font-size:clamp(38px,calc(var(--pw,600px)*.115),76px) !important}.panel h2+p{font-size:clamp(19px,calc(var(--pw,600px)*.043),27px) !important}}
+@media (min-width:901px) and (min-aspect-ratio:4/5) and (max-height:700px){.nav,.lang button{min-height:38px !important;height:38px}.top nav{margin:8px 12px 6px !important}.lang{top:8px}[data-page="2"] h1,[data-page="3"] h1,[data-page="4"] h1{font-size:44px !important;margin-bottom:12px !important}.fr svg{height:76px !important;width:100% !important}.fr h2{margin-top:6px !important}.xg article>p:first-child{margin-bottom:8px}.row svg{height:84px}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 <noscript><style>main[hidden],[data-panel][hidden]{display:flex !important;flex-direction:column}#root{color:#3B2213 !important;background:#F7EEDD !important}</style></noscript>
@@ -748,8 +748,10 @@ function fit() {
   if (innerWidth <= 900 || innerWidth / innerHeight <= .8) return;
   const doc = document.documentElement, over = () => doc.scrollHeight > innerHeight;
   const panels = page === 1 ? $$('[data-panel]') : [], shown = panels.findIndex((p) => !p.hidden), only = (k) => panels.forEach((p, i) => { p.hidden = i !== k; });
-  if (panels.length) { let tall = 0, top = 0; panels.forEach((p, i) => { only(i); if (p.offsetHeight > top) { top = p.offsetHeight; tall = i; } }); only(tall); }
-  if (over()) { let lo = .76, hi = 1; for (let k = 0; k < 6; k++) { const z = (lo + hi) / 2; m.style.zoom = z; over() ? hi = z : lo = z; } m.style.zoom = lo; }
+  const full = () => panels.length ? panels.some((p, i) => { only(i); return over(); }) : over();
+  // Projects: grow the picture and its text until the window is full
+  if (panels.length) { let lo = 260, hi = Math.min(1000, m.clientWidth * .56); const put = (w) => m.style.setProperty('--pw', w + 'px'); put(hi); if (full()) { for (let k = 0; k < 7; k++) { const w = (lo + hi) / 2; put(w); full() ? hi = w : lo = w; } put(lo); } }
+  if (full()) { let lo = .76, hi = 1; for (let k = 0; k < 6; k++) { const z = (lo + hi) / 2; m.style.zoom = z; full() ? hi = z : lo = z; } m.style.zoom = lo; }
   if (panels.length) only(shown);
 }
 let fitTimer; addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fit, 80); });
